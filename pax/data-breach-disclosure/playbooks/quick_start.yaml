@@ -1,0 +1,25 @@
+name: quick_start
+version: "0.1.0"
+description: Normalize breach events and separate descriptive market reactions from causal law claims.
+steps:
+  - id: normalize_event_dates
+    action: engine
+    engine: event_study
+    params:
+      required_fields: [firm_id, discovery_date, disclosure_date, notification_date]
+      output_construct: breach_disclosure_event
+  - id: quality_gate
+    action: data_quality_gate
+    params:
+      required_fields: [firm_id, event_date, benchmark_return]
+      reject_if: missing_event_date_or_benchmark
+  - id: preserve_causal_boundary
+    action: derive_observations
+    params:
+      descriptive_outputs: [abnormal_stock_return, market_value_loss]
+      causal_outputs_require: [treatment_timing, parallel_trends, sensitivity_checks]
+outputs:
+  - construct_id: abnormal_stock_return
+    unit_of_analysis: event
+  - construct_id: market_value_loss
+    unit_of_analysis: event

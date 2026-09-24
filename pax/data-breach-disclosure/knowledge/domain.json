@@ -1,0 +1,10 @@
+[
+  {
+    "id": "data_breach_disclosure_and_firm_outcomes",
+    "display_name": "Data-breach disclosure and firm outcomes",
+    "description": "Evidence on breach announcements, notification laws, market reactions, crash risk, and governance responses.",
+    "level_of_analysis": "firm, event, and jurisdiction-year",
+    "temporal_scope": "2002-2019 across the cited studies",
+    "research_questions": ["How do breach disclosures affect market outcomes?", "What are the effects of notification laws?", "How do firms change governance after breaches?"]
+  }
+]

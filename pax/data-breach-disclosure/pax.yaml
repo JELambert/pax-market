@@ -1,0 +1,53 @@
+name: data-breach-disclosure
+version: "0.1.0"
+pax_type: topic
+built_against_schema: '4.0'
+description: >-
+  Portable evidence bundle for research on corporate data-breach disclosure,
+  market reactions, notification laws, identity theft, crash risk, and
+  post-breach governance changes.
+author: Joshua E. Lambert
+created: "2026-09-24"
+license: CC-BY-4.0
+
+provides:
+  constructs:
+    - breach_disclosure_event
+    - security_breach_announcement
+    - abnormal_stock_return
+    - market_value_loss
+    - pre_disclosure_price_drift
+    - breach_notification_law
+    - identity_theft_from_breach
+    - stock_price_crash_risk
+    - information_asymmetry
+    - corporate_governance_strength
+    - post_breach_governance_change
+    - post_breach_executive_turnover
+  sources:
+    - goel_shawky_2009
+    - romanosky_telang_acquisti_2011
+    - cao_phan_silveri_2024
+    - lending_minnick_schorno_2018
+  findings:
+    - goel_shawky_2009_market_loss
+    - goel_shawky_2009_pre_disclosure_drift
+    - romanosky_telang_acquisti_2011_identity_theft_reduction
+    - cao_phan_silveri_2024_crash_risk
+    - cao_phan_silveri_2024_negative_car
+    - lending_minnick_schorno_2018_abnormal_return
+    - lending_minnick_schorno_2018_governance_change
+  propositions:
+    - disclosure_reduces_identity_theft
+    - disclosure_increases_crash_risk
+    - breach_disclosure_harms_market_value
+  playbooks:
+    - quick_start
+
+tags:
+  - data-breach
+  - disclosure
+  - event-study
+  - corporate-governance
+  - information-asymmetry
+  - identity-theft
