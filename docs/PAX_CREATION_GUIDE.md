@@ -993,6 +993,12 @@ praxis_export_pax(pax_name="my-pax-name", output_dir="/path/to/output")
 
 Save the snippet below as `build_pax.py` next to your PAX directory and run `python3 build_pax.py my-pax-name/`. It produces both `my-pax-name.zip` and (optionally) `my-pax-name.pax.tar.gz` with a valid `manifest.json` envelope. The marketplace's own registry generator uses the same logic; this snippet is the canonical reference implementation for submitters.
 
+For reproducible archives in CI or cross-host handoffs, use the repository's
+`scripts/build_pax.py` and set `SOURCE_DATE_EPOCH` to a fixed Unix timestamp.
+Deterministic mode fixes `exported_at`, sorts archive entries, and normalizes
+ZIP member metadata, so repeated builds have the same SHA-256. Without that
+environment variable, the builder retains its normal current-time behavior.
+
 ```python
 import hashlib, json, sys, zipfile
 from datetime import datetime, timezone
